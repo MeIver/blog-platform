@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>博客平台</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; }
+        .post { margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; }
+        .post-title { font-size: 18px; font-weight: bold; margin-bottom: 10px; }
+        .post-content { color: #666; }
+    </style>
+</head>
+<body>
+    <h1>博客文章</h1>
+    
+    <div id="posts">
+        <% posts.forEach(function(post) { %>
+            <div class="post">
+                <div class="post-title"><%= post.title %></div>
+                <div class="post-content"><%= post.content %></div>
+            </div>
+        <% }); %>
+    </div>
+    
+    <h2>发布新文章</h2>
+    <form action="/api/posts" method="POST">
+        <input type="text" name="title" placeholder="文章标题" required><br><br>
+        <textarea name="content" placeholder="文章内容" rows="4" required></textarea><br><br>
+        <button type="submit">发布文章</button>
+    </form>
+</body>
+</html>
